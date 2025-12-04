@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Bharadwaj Josyula</title>
+    <meta name="description" content="Learn more about Bharadwaj Josyula - his journey into AI/ML, technical philosophy, and career aspirations in computer engineering and artificial intelligence.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-navy: #1a1a2e;
+            --primary-charcoal: #16213e;
+            --accent-blue: #00d4ff;
+            --accent-cyan: #00ffff;
+            --text-light: #f8f9fa;
+            --text-gray: #e9ecef;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-charcoal) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Sections */
+        .about-section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .about-section.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-icon {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+        }
+
+        .section-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-gray);
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .column {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .column.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.2);
+        }
+
+        .skill-category h4 {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li::before {
+            content: '▶';
+            color: var(--accent-cyan);
+            font-size: 0.8rem;
+        }
+
+        /* Achievements */
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .achievement-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-description {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .cta-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .cta-description {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: var(--primary-navy);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            color: var(--text-gray);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .achievements {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">BJ</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">About Me</h1>
+                <p class="page-subtitle">
+                    Discover my journey into AI/ML, my technical philosophy, and the passion that drives my innovation
+                </p>
+            </div>
+
+            <!-- Personal Story -->
+            <section class="about-section">
+                <h2 class="section-title">
+                    <i class="fas fa-user-astronaut section-icon"></i>
+                    My Journey
+                </h2>
+                <div class="section-content">
+                    <p>
+                        My fascination with artificial intelligence began during my computer engineering studies at Raghu Institute of Technology. 
+                        What started as curiosity about how machines could mimic human intelligence evolved into a deep passion for creating 
+                        AI solutions that make a real difference in people's lives.
+                    </p>
+                    <p>
+                        Through my academic journey, I've discovered that the most rewarding aspect of AI/ML is its potential to solve 
+                        complex real-world problems. From developing pose estimation systems for ADHD detection to creating smart scheduling 
+                        applications, each project has reinforced my belief that technology should serve humanity in meaningful ways.
+                    </p>
+                    <p>
+                        My approach combines theoretical knowledge with practical implementation, always focusing on user-centric design 
+                        and ethical AI practices. I believe in the power of interdisciplinary collaboration and continuous learning 
+                        to push the boundaries of what's possible with artificial intelligence.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Two Column Layout -->
+            <div class="two-column">
+                <!-- Technical Philosophy -->
+                <div class="column">
+                    <h2 class="section-title">
+                        <i class="fas fa-lightbulb section-icon"></i>
+                        Philosophy
+                    </h2>
+                    <div class="section-content">
+                        <p>
+                            I believe that great AI solutions emerge from the intersection of technical excellence and human-centered design. 
+                            My development process emphasizes:
+                        </p>
+                        <p>
+                            <strong>Ethical AI:</strong> Every algorithm I develop considers fairness, transparency, and societal impact. 
+                            Technology should augment human capabilities, not replace human judgment.
+                        </p>
+                        <p>
+                            <strong>Continuous Learning:</strong> The field of AI evolves rapidly, and I maintain my edge through 
+                            constant exploration of new techniques, frameworks, and methodologies.
+                        </p>
+                        <p>
+                            <strong>Practical Impact:</strong> I focus on projects that solve tangible problems, whether it's improving 
+                            healthcare diagnostics or enhancing workplace productivity.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Education & Certifications -->
+                <div class="column">
+                    <h2 class="section-title">
+                        <i class="fas fa-graduation-cap section-icon"></i>
+                        Education
+                    </h2>
+                    <div class="section-content">
+                        <p><strong>Bachelor of Technology in Computer Engineering</strong></p>
+                        <p>Raghu Institute of Technology | 2021-2025</p>
+                        <p>GPA: 7.1/10.0</p>
+                        <br>
+                        <p><strong>Relevant Coursework:</strong></p>
+                        <p>• Data Structures & Algorithms</p>
+                        <p>• Machine Learning & AI</p>
+                        <p>• Computer Vision</p>
+                        <p>• Database Management Systems</p>
+                        <p>• Software Engineering</p>
+                        <br>
+                        <p><strong>Certifications:</strong></p>
+                        <p>• IBM Data Analytics Basics for Everyone (2024)</p>
+                        <p>• Skilldzire Machine Learning Internship (2024)</p>
+                        <p>• Eduskills Java Full Stack Developer (2024)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Skills -->
+            <section class="about-section">
+                <h2 class="section-title">
+                    <i class="fas fa-code section-icon"></i>
+                    Technical Expertise
+                </h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Programming Languages</h4>
+                        <ul class="skill-list">
+                            <li>Python (Advanced)</li>
+                            <li>JavaScript (Intermediate)</li>
+                            <li>Java (Intermediate)</li>
+                            <li>C++ (Basic)</li>
+                            <li>SQL (Intermediate)</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Machine Learning & AI</h4>
+                        <ul class="skill-list">
+                            <li>TensorFlow & Keras</li>
+                            <li>PyTorch</li>
+                            <li>Scikit-learn</li>
+                            <li>OpenCV</li>
+                            <li>MediaPipe</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Web Development</h4>
+                        <ul class="skill-list">
+                            <li>React.js</li>
+                            <li>Node.js</li>
+                            <li>Flask</li>
+                            <li>HTML/CSS</li>
+                            <li>Bootstrap</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Tools & Technologies</h4>
+                        <ul class="skill-list">
+                            <li>Git & GitHub</li>
+                            <li>Docker</li>
+                            <li>MongoDB</li>
+                            <li>Jupyter Notebook</li>
+                            <li>Google Colab</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements -->
+            <section class="about-section">
+                <h2 class="section-title">
+                    <i class="fas fa-trophy section-icon"></i>
+                    Achievements & Impact
+                </h2>
+                <div class="achievements">
+                    <div class="achievement-card">
+                        <i class="fas fa-brain achievement-icon"></i>
+                        <h3 class="achievement-title">ADHD Detection System</h3>
+                        <p class="achievement-description">
+                            Developed pose estimation-based ADHD detection system with 85% accuracy, 
+                            contributing to early diagnosis and intervention support.
+                        </p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-calendar-alt achievement-icon"></i>
+                        <h3 class="achievement-title">Smart Task Scheduler</h3>
+                        <p class="achievement-description">
+                            Created AI-powered productivity app that increased user efficiency by 40% 
+                            through intelligent task prioritization and scheduling.
+                        </p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-car achievement-icon"></i>
+                        <h3 class="achievement-title">Driver Safety System</h3>
+                        <p class="achievement-description">
+                            Built real-time drowsiness detection system with 95% accuracy, 
+                            enhancing road safety through computer vision technology.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Career Goals -->
+            <section class="about-section">
+                <h2 class="section-title">
+                    <i class="fas fa-rocket section-icon"></i>
+                    Future Aspirations
+                </h2>
+                <div class="section-content">
+                    <p>
+                        My immediate goal is to join an innovative organization where I can contribute to cutting-edge AI/ML projects 
+                        while continuing to grow my technical expertise. I'm particularly interested in roles that involve:
+                    </p>
+                    <p>
+                        <strong>Computer Vision Applications:</strong> Developing advanced image and video analysis systems for 
+                        healthcare, autonomous systems, or security applications.
+                    </p>
+                    <p>
+                        <strong>Healthcare AI:</strong> Creating diagnostic tools and patient monitoring systems that improve 
+                        healthcare accessibility and outcomes.
+                    </p>
+                    <p>
+                        <strong>Research & Development:</strong> Contributing to the advancement of AI/ML techniques through 
+                        research and practical implementation.
+                    </p>
+                    <p>
+                        Long-term, I aspire to lead AI initiatives that create meaningful social impact, mentor the next generation 
+                        of AI engineers, and contribute to the ethical development of artificial intelligence technologies.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="cta-section">
+                <h2 class="cta-title">Let's Create Something Amazing Together</h2>
+                <p class="cta-description">
+                    I'm always open to discussing new opportunities, innovative projects, and potential collaborations 
+                    in the AI/ML space. Let's connect and explore how we can build the future together.
+                </p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i>
+                        Get In Touch
+                    </a>
+                    <a href="projects.html" class="btn btn-secondary">
+                        <i class="fas fa-code"></i>
+                        View My Work
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://linkedin.com/in/bharadwaj-josyula" class="social-link" target="_blank">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/bharadwaj-josyula" class="social-link" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="mailto:josyula.bharadwaj@yahoo.com" class="social-link">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+        <p>&copy; 2024 Bharadwaj Josyula. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Animate sections on scroll
+        const animateElements = document.querySelectorAll('.about-section, .column');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        animateElements.forEach(el => observer.observe(el));
+
+        // Smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>

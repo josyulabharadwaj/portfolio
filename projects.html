@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Bharadwaj Josyula</title>
+    <meta name="description" content="Explore Bharadwaj Josyula's portfolio of AI/ML projects including ADHD detection systems, smart task schedulers, driver monitoring solutions, and full-stack applications.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-navy: #1a1a2e;
+            --primary-charcoal: #16213e;
+            --accent-blue: #00d4ff;
+            --accent-cyan: #00ffff;
+            --text-light: #f8f9fa;
+            --text-gray: #e9ecef;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-charcoal) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .page-header.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Project Filter */
+        .project-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .project-filter.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-blue);
+            color: var(--primary-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .project-card.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.3);
+        }
+
+        .project-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-link {
+            background: var(--accent-blue);
+            color: var(--primary-navy);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: var(--accent-cyan);
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-category {
+            color: var(--accent-cyan);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--accent-cyan);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .project-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: var(--accent-blue);
+            font-size: 1.25rem;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.75rem;
+        }
+
+        /* Detailed Project Sections */
+        .detailed-project {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .detailed-project.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .project-info h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info .category {
+            color: var(--accent-cyan);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: var(--primary-navy);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .project-details {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .detail-section h4 {
+            font-family: 'Inter', sans-serif;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .detail-section p,
+        .detail-section ul {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-section li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .detail-section li::before {
+            content: '▶';
+            color: var(--accent-blue);
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .tech-stack {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .tech-stack h4 {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .tech-categories {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .tech-category {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .tech-category strong {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+        }
+
+        .tech-category span {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Performance Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.2);
+        }
+
+        .metric-icon {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .metric-value {
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            color: var(--text-gray);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .project-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .project-details {
+                grid-template-columns: 1fr;
+            }
+
+            .project-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">BJ</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">My Projects</h1>
+                <p class="page-subtitle">
+                    Explore my portfolio of AI/ML solutions, computer vision applications, and full-stack development projects
+                </p>
+            </div>
+
+            <!-- Project Filter -->
+            <div class="project-filter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="ai-ml">AI/ML</button>
+                <button class="filter-btn" data-filter="computer-vision">Computer Vision</button>
+                <button class="filter-btn" data-filter="web-dev">Web Development</button>
+                <button class="filter-btn" data-filter="healthcare">Healthcare</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="projects-grid">
+                <!-- ADHD Detection Project -->
+                <div class="project-card" data-category="ai-ml computer-vision healthcare">
+                    <div class="project-image">
+                        <img src="resources/project-tech.jpg" alt="ADHD Detection System" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Live Demo
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                                Code
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category">AI/ML • Computer Vision • Healthcare</div>
+                        <h3 class="project-title">ADHD Detection System</h3>
+                        <p class="project-description">
+                            Advanced pose estimation system using MediaPipe and machine learning to analyze movement patterns 
+                            and support ADHD diagnosis in children. Features real-time skeletal tracking and behavioral analysis.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">MediaPipe</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">Scikit-learn</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Accuracy</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">30+</div>
+                                <div class="stat-label">Test Subjects</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">Real-time</div>
+                                <div class="stat-label">Processing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Task Scheduler -->
+                <div class="project-card" data-category="ai-ml web-dev">
+                    <div class="project-image">
+                        <img src="resources/project-time.jpg" alt="Smart Task Scheduler" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Live Demo
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                                Code
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category">AI/ML • Web Development</div>
+                        <h3 class="project-title">Smart Task Scheduler</h3>
+                        <p class="project-description">
+                            Intelligent task management system that learns from user behavior to optimize productivity. 
+                            Features ML-powered prioritization, deadline management, and performance analytics.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Bootstrap</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">40%</div>
+                                <div class="stat-label">Efficiency Gain</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">100+</div>
+                                <div class="stat-label">Beta Users</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4.8/5</div>
+                                <div class="stat-label">User Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver Drowsiness Detection -->
+                <div class="project-card" data-category="ai-ml computer-vision">
+                    <div class="project-image">
+                        <img src="resources/project-tech.jpg" alt="Driver Drowsiness Detection" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Live Demo
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                                Code
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category">AI/ML • Computer Vision</div>
+                        <h3 class="project-title">Driver Drowsiness Detection</h3>
+                        <p class="project-description">
+                            Real-time driver monitoring system using computer vision to detect fatigue through eye blink patterns 
+                            and head posture analysis. Provides instant alerts to prevent accidents.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">CNN</span>
+                            <span class="tech-tag">Dlib</span>
+                            <span class="tech-tag">PyQt</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">95%</div>
+                                <div class="stat-label">Detection Rate</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">&lt;100ms</div>
+                                <div class="stat-label">Response Time</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">24/7</div>
+                                <div class="stat-label">Operation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full-Stack Web Applications -->
+                <div class="project-card" data-category="web-dev">
+                    <div class="project-image">
+                        <img src="resources/project-time.jpg" alt="Full-Stack Applications" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Portfolio
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                                Code
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category">Web Development</div>
+                        <h3 class="project-title">Full-Stack Applications</h3>
+                        <p class="project-description">
+                            Collection of modern web applications showcasing responsive design, API integration, 
+                            and database management. Includes e-commerce platforms, social media dashboards, and productivity tools.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">15+</div>
+                                <div class="stat-label">Applications</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">100%</div>
+                                <div class="stat-label">Responsive</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">Mobile</div>
+                                <div class="stat-label">Optimized</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Project: ADHD Detection System -->
+            <section class="detailed-project">
+                <div class="project-header">
+                    <div class="project-info">
+                        <h3>ADHD Detection System - Deep Dive</h3>
+                        <div class="category">Healthcare AI • Computer Vision • Machine Learning</div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="btn btn-primary">
+                            <i class="fas fa-play"></i>
+                            Watch Demo
+                        </a>
+                        <a href="#" class="btn btn-secondary">
+                            <i class="fab fa-github"></i>
+                            View Code
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-details">
+                    <div>
+                        <div class="detail-section">
+                            <h4>Project Overview</h4>
+                            <p>
+                                This innovative system uses pose estimation and computer vision techniques to support ADHD diagnosis 
+                                by analyzing movement patterns in children. The system captures skeletal movement data from video 
+                                recordings and uses machine learning classifiers to differentiate ADHD-related movement patterns.
+                            </p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Real-time skeletal movement tracking using MediaPipe</li>
+                                <li>Automated feature extraction (joint angles, velocities, spatial connections)</li>
+                                <li>Machine learning classification with cross-validation</li>
+                                <li>Long-term monitoring and progress tracking</li>
+                                <li>Clinical trial validation and robustness testing</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>Impact & Applications</h4>
+                            <p>
+                                The system provides objective, long-term monitoring capabilities that complement traditional 
+                                diagnostic methods. It enables healthcare professionals to track behavioral patterns over time 
+                                and assess treatment effectiveness, ultimately improving diagnostic accuracy and patient outcomes.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="tech-stack">
+                            <h4>Technology Stack</h4>
+                            <div class="tech-categories">
+                                <div class="tech-category">
+                                    <strong>Computer Vision:</strong>
+                                    <span>OpenCV, MediaPipe, TensorFlow</span>
+                                </div>
+                                <div class="tech-category">
+                                    <strong>Machine Learning:</strong>
+                                    <span>Scikit-learn, Pandas, NumPy</span>
+                                </div>
+                                <div class="tech-category">
+                                    <strong>Development:</strong>
+                                    <span>Python, Jupyter Notebook</span>
+                                </div>
+                                <div class="tech-category">
+                                    <strong>Data Processing:</strong>
+                                    <span>Video analysis, Feature engineering</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <i class="fas fa-chart-line metric-icon"></i>
+                                <div class="metric-value">85%</div>
+                                <div class="metric-label">Classification Accuracy</div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-users metric-icon"></i>
+                                <div class="metric-value">30+</div>
+                                <div class="metric-label">Test Participants</div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-clock metric-icon"></i>
+                                <div class="metric-value">Real-time</div>
+                                <div class="metric-label">Processing Speed</div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-database metric-icon"></i>
+                                <div class="metric-value">1000+</div>
+                                <div class="metric-label">Data Points Analyzed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Project: Smart Task Scheduler -->
+            <section class="detailed-project">
+                <div class="project-header">
+                    <div class="project-info">
+                        <h3>Smart Task Scheduler - Technical Deep Dive</h3>
+                        <div class="category">AI/ML • Productivity • Web Development</div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="btn btn-primary">
+                            <i class="fas fa-desktop"></i>
+                            Live Demo
+                        </a>
+                        <a href="#" class="btn btn-secondary">
+                            <i class="fab fa-github"></i>
+                            Documentation
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-details">
+                    <div>
+                        <div class="detail-section">
+                            <h4>Intelligent Task Management</h4>
+                            <p>
+                                An AI-powered task scheduling system that learns from user behavior patterns to optimize productivity. 
+                                The application analyzes task completion rates, user preferences, and external factors to suggest 
+                                optimal work schedules and task priorities automatically.
+                            </p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>Core Functionality</h4>
+                            <ul>
+                                <li>ML model predicts user productivity hours based on historical data</li>
+                                <li>Intelligent task prioritization using deadline, difficulty, and user patterns</li>
+                                <li>CRUD dashboard for comprehensive task management</li>
+                                <li>Performance visualization with interactive charts and analytics</li>
+                                <li>Responsive UI built with Flask and Bootstrap</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>User Impact</h4>
+                            <p>
+                                Beta testing with 100+ users showed 40% improvement in task completion rates and 
+                                significant reduction in missed deadlines. Users reported better work-life balance 
+                                and increased productivity through intelligent scheduling recommendations.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="tech-stack">
+                            <h4>Architecture & Tools</h4>
+                            <div class="tech-categories">
+                                <div class="tech-category">
+                                    <strong>Backend:</strong>
+                                    <span>Python, Flask, SQLAlchemy</span>
+                                </div>
+                                <div class="tech-category">
+                                    <strong>Frontend:</strong>
+                                    <span>HTML5, CSS3, Bootstrap, JavaScript</span>
+                                </div>
+                                <div class="tech-category">
+                                    <strong>Database:</strong>
+                                    <span>PostgreSQL, Redis for caching</span>
+                                </div>
+                                <div class="tech-category">
+                                    <strong>ML Framework:</strong>
+                                    <span>Scikit-learn, Pandas, NumPy</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <i class="fas fa-percentage metric-icon"></i>
+                                <div class="metric-value">40%</div>
+                                <div class="metric-label">Efficiency Improvement</div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-users metric-icon"></i>
+                                <div class="metric-value">100+</div>
+                                <div class="metric-label">Beta Users</div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-star metric-icon"></i>
+                                <div class="metric-value">4.8</div>
+                                <div class="metric-label">User Rating</div>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-tasks metric-icon"></i>
+                                <div class="metric-value">5000+</div>
+                                <div class="metric-label">Tasks Managed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://linkedin.com/in/bharadwaj-josyula" class="social-link" target="_blank">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/bharadwaj-josyula" class="social-link" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="mailto:josyula.bharadwaj@yahoo.com" class="social-link">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+        <p>&copy; 2024 Bharadwaj Josyula. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Animate elements on scroll
+        const animateElements = document.querySelectorAll('.page-header, .project-filter, .project-card, .detailed-project');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        animateElements.forEach(el => observer.observe(el));
+
+        // Project filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active filter button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                
+                // Filter projects
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category.includes(filter)) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(30px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
